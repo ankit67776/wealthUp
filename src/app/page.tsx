@@ -23,8 +23,8 @@ export default function DashboardPage() {
               At 28, your income is strong, but your wealth efficiency is lagging.
             </p>
           </div>
-          <Badge className="bg-accent text-accent-foreground text-[18px] font-normal rounded-md py-1.5 px-3 whitespace-nowrap">
-            <CheckCircle2 className="h-5 w-5 mr-2" />
+          <Badge variant="outline" className="bg-[#E2FFE2] text-[#098309] border-transparent rounded-full text-lg font-normal leading-none py-3 pl-4 pr-5 shadow-sm whitespace-nowrap gap-2">
+            <CheckCircle2 className="h-6 w-6" />
             Verified Analysis
           </Badge>
         </div>
