@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-avatar",
+      "description": "User's profile picture",
+      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzE2MjQ5Mzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "financial-independence-hero",
+      "description": "Illustration for financial independence card",
+      "imageUrl": "https://images.unsplash.com/photo-1558169528-3430bc2f7f25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdWNjZXNzJTIwbW91bnRhaW58ZW58MHx8fHwxNzcxNjg3NDY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "success mountain"
+    }
+  ]
 }
