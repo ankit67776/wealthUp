@@ -3,24 +3,28 @@ import { AppHeader } from '@/components/layout/app-header';
 import { WealthScore } from '@/components/dashboard/wealth-score';
 import { FinancialIndependence } from '@/components/dashboard/financial-independence';
 import { ScoreBreakdown } from '@/components/dashboard/score-breakdown';
-import { PersonalizedRoadmap } from '@/components/dashboard/personalized-roadmap';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle2 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { PersonalizedRoadmap } from '@/components/dashboard/personalized-roadmap';
 
 export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-background antialiased">
       <AppHeader />
       <main className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
-        <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
+        <div className="flex flex-wrap justify-between items-start gap-4 mb-6">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Hi Ankit, here's your financial snapshot</h1>
-            <p className="text-muted-foreground mt-1">We have analyzed your finances to help you get a better grip.</p>
+            <h1 className="text-[28px] font-normal text-foreground">
+              Good Morning, <span className="font-bold">Ankit!</span>
+            </h1>
+            <p className="text-[22px] text-foreground mt-2">
+              At 28, your income is strong, but your wealth efficiency is lagging.
+            </p>
           </div>
-          <Badge variant="outline" className="bg-green-100 border-green-200 text-green-700 text-sm font-medium py-1 px-3">
-            <CheckCircle2 className="h-4 w-4 mr-2" />
+          <Badge className="bg-accent text-accent-foreground text-[18px] font-normal rounded-md py-1.5 px-3 whitespace-nowrap">
+            <CheckCircle2 className="h-5 w-5 mr-2" />
             Verified Analysis
           </Badge>
         </div>
