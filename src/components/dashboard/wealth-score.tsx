@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ChartContainer } from "@/components/ui/chart";
 import { RadialBar, RadialBarChart } from "recharts";
@@ -15,20 +15,23 @@ const chartConfig = {
 
 export function WealthScore() {
   const [date, setDate] = useState('');
-  const score = 62;
+  const score = 72;
   const chartData = [{ name: "score", value: score, fill: "var(--color-score)" }];
 
   useEffect(() => {
-    setDate(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
+    setDate(new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' }));
   }, []);
 
   return (
-    <Card>
+    <Card className="h-full flex flex-col">
       <CardHeader>
-        <CardTitle>Your WealthUp Score</CardTitle>
+        <CardTitle>Your Wealth Score</CardTitle>
+        <CardDescription>
+            {date ? `Last checked: ${date}` : <>&nbsp;</>}
+        </CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col items-center gap-4">
-        <div className="relative h-40 w-40">
+      <CardContent className="flex flex-col items-center justify-center flex-1 gap-4 text-center">
+        <div className="relative h-48 w-48">
           <ChartContainer
             config={chartConfig}
             className="absolute -top-6 -left-2 h-full w-full"
@@ -54,14 +57,11 @@ export function WealthScore() {
           </div>
         </div>
         <div className="text-center">
-          <p className="font-semibold text-card-foreground">You are in top 28% of your peers</p>
-          <p className="text-sm text-muted-foreground">
-            {date ? `Last updated: ${date}` : <>&nbsp;</>}
-          </p>
+          <p className="font-semibold text-card-foreground">You're in the top 31% of earners in India.</p>
         </div>
       </CardContent>
       <CardFooter>
-        <Button className="w-full" variant="outline">Details</Button>
+        <Button className="w-full">Improve your score</Button>
       </CardFooter>
     </Card>
   );

@@ -1,29 +1,22 @@
-import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { placeholderImages } from '@/lib/placeholder-images';
+import { Progress } from "@/components/ui/progress";
+import { Separator } from "../ui/separator";
 
-export function FinancialIndependence() {
-  const image = placeholderImages['financial-independence-hero'];
-  
+export function FinancialIndependence() {  
   return (
-    <Card className="relative overflow-hidden bg-card">
-      <CardHeader>
-        <CardTitle>Financial Independence</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-lg mb-2">You will be financially independent by the age of <span className="font-bold text-primary">45</span>.</p>
-        <a href="#" className="text-sm text-accent-foreground/80 hover:text-accent-foreground underline">How we calculate this?</a>
-      </CardContent>
-      {image && (
-        <Image 
-          src={image.imageUrl}
-          alt={image.description}
-          width={150}
-          height={100}
-          data-ai-hint={image.imageHint}
-          className="absolute bottom-0 right-0 opacity-10"
-        />
-      )}
-    </Card>
+    <div className="flex flex-col gap-4">
+      <div>
+        <h3 className="font-semibold text-card-foreground">Financial Independence</h3>
+        <p className="text-sm text-muted-foreground mt-1">Your age of financial independence is the age you will be when you can live off your investments.</p>
+      </div>
+      <Separator />
+      <div>
+        <div className="flex items-baseline gap-2">
+            <p className="text-3xl font-bold text-primary">45</p>
+            <p className="text-sm text-muted-foreground">years old</p>
+        </div>
+        <Progress value={60} className="mt-4 h-2" />
+        <p className="text-xs text-muted-foreground mt-1">You're 60% there!</p>
+      </div>
+    </div>
   );
 }
