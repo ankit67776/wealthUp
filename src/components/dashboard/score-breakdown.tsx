@@ -1,39 +1,31 @@
 'use client';
-import { Separator } from '../ui/separator';
 
 const metrics = [
-  { name: 'Net worth', value: 80, color: 'bg-chart-1' },
-  { name: 'Cash flow', value: 60, color: 'bg-chart-2' },
-  { name: 'Investments', value: 90, color: 'bg-chart-3' },
-  { name: 'Debt', value: 40, color: 'bg-chart-4' },
-  { name: 'Insurance', value: 75, color: 'bg-chart-5' },
-  { name: 'Savings', value: 85, color: 'bg-chart-6' },
+  { name: 'Savings', value: 15, max: 20, gradient: 'bg-gradient-to-r from-cyan-500 to-blue-500' },
+  { name: 'Investments', value: 5, max: 20, gradient: 'bg-gradient-to-r from-purple-500 to-pink-500' },
+  { name: 'Net worth', value: 10, max: 20, gradient: 'bg-gradient-to-r from-yellow-500 to-orange-500' },
+  { name: 'Insurance', value: 3, max: 20, gradient: 'bg-gradient-to-r from-emerald-500 to-teal-500' },
+  { name: 'Debt', value: 5, max: 20, gradient: 'bg-gradient-to-r from-red-500 to-rose-500' },
+  { name: 'Cash flow', value: 5, max: 20, gradient: 'bg-gradient-to-r from-indigo-500 to-violet-500' },
 ];
-
-function MultiColorProgressBar({ value, color }: { value: number; color: string }) {
-  return (
-    <div className="w-full bg-muted rounded-full h-1.5">
-      <div className={`${color} h-1.5 rounded-full`} style={{ width: `${value}%` }}></div>
-    </div>
-  );
-}
 
 export function ScoreBreakdown() {
   return (
     <div className='flex flex-col gap-4'>
       <div>
-        <h3 className="font-semibold text-card-foreground">Score Breakdown</h3>
-        <p className="text-sm text-muted-foreground mt-1">This is how your wealth score is calculated.</p>
+        <h3 className="font-semibold text-card-foreground">Where you stand</h3>
+        <p className="text-sm text-muted-foreground mt-1">Your score is based on 6 key pillars.</p>
       </div>
-      <Separator/>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
         {metrics.map((metric) => (
           <div key={metric.name}>
-            <div className="flex justify-between items-center mb-1">
+            <div className="flex justify-between items-center mb-1.5">
               <span className="text-sm font-medium">{metric.name}</span>
-              <span className="text-sm font-bold text-primary">{metric.value}/100</span>
+              <span className="text-sm font-semibold text-foreground">{metric.value}<span className="text-muted-foreground">/{metric.max}</span></span>
             </div>
-            <MultiColorProgressBar value={metric.value} color={metric.color} />
+            <div className="w-full bg-muted rounded-full h-2">
+                <div className={`${metric.gradient} h-2 rounded-full`} style={{ width: `${(metric.value / metric.max) * 100}%` }}></div>
+            </div>
           </div>
         ))}
       </div>

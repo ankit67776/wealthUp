@@ -1,68 +1,58 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { ChartContainer } from "@/components/ui/chart";
-import { RadialBar, RadialBarChart } from "recharts";
-
-const chartConfig = {
-  score: {
-    label: "Score",
-    color: "hsl(var(--primary))",
-  },
-};
+import { TrendingUp } from 'lucide-react';
+import { PolarAngleAxis, RadialBar, RadialBarChart } from "recharts";
 
 export function WealthScore() {
-  const [date, setDate] = useState('');
-  const score = 72;
-  const chartData = [{ name: "score", value: score, fill: "var(--color-score)" }];
-
-  useEffect(() => {
-    setDate(new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' }));
-  }, []);
+  const score = 43;
+  const chartData = [{ name: "score", value: score, fill: "url(#score-gradient)" }];
 
   return (
-    <Card className="h-full flex flex-col">
-      <CardHeader>
-        <CardTitle>Your Wealth Score</CardTitle>
-        <CardDescription>
-            {date ? `Last checked: ${date}` : <>&nbsp;</>}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col items-center justify-center flex-1 gap-4 text-center">
-        <div className="relative h-48 w-48">
+      <div className="flex flex-col sm:flex-row items-center gap-6">
+        <div className="relative h-48 w-48 shrink-0">
           <ChartContainer
-            config={chartConfig}
-            className="absolute -top-6 -left-2 h-full w-full"
+            config={{}}
+            className="absolute -top-4 -left-4 h-full w-full"
           >
+            <svg>
+                <defs>
+                    <linearGradient id="score-gradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="hsl(var(--gradient-end))" />
+                        <stop offset="100%" stopColor="hsl(var(--gradient-start))" />
+                    </linearGradient>
+                </defs>
+            </svg>
             <RadialBarChart
               data={chartData}
+              startAngle={210}
+              endAngle={-30}
               innerRadius="80%"
               outerRadius="100%"
-              startAngle={90}
-              endAngle={-270}
               barSize={16}
             >
-              <RadialBar 
-                dataKey="value" 
-                background={{ fill: "hsl(var(--muted))" }} 
-                cornerRadius={8} 
+              <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
+              <RadialBar
+                dataKey="value"
+                background={{ fill: "hsl(var(--muted))" }}
+                cornerRadius={8}
+                data={chartData}
               />
             </RadialBarChart>
           </ChartContainer>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-5xl font-bold text-primary">{score}</span>
+            <span className="text-5xl font-bold text-foreground">{score}</span>
             <span className="text-sm text-muted-foreground">out of 100</span>
           </div>
         </div>
-        <div className="text-center">
-          <p className="font-semibold text-card-foreground">You're in the top 31% of earners in India.</p>
+        <div className="flex flex-col gap-2 text-center sm:text-left">
+            <h2 className="text-xl font-semibold text-foreground">Your Wealth Score is {score}</h2>
+            <p className="text-muted-foreground">You need <span className="font-bold text-foreground">+27 points</span> to reach a good score.</p>
+            <div className="flex items-center justify-center sm:justify-start gap-2 text-sm text-green-600 font-semibold">
+                <TrendingUp className="h-4 w-4" />
+                <span>Better than 46% of peers</span>
+            </div>
         </div>
-      </CardContent>
-      <CardFooter>
-        <Button className="w-full">Improve your score</Button>
-      </CardFooter>
-    </Card>
+      </div>
   );
 }

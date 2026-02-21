@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 206 25% 95.3%;
+    --background: 216 94% 97%;
     --foreground: 215 28% 17%;
     --card: 0 0% 100%;
     --card-foreground: 215 28% 17%;
@@ -14,7 +14,7 @@
     --primary-foreground: 0 0% 98%;
     --secondary: 215 20% 93%;
     --secondary-foreground: 215 28% 17%;
-    --muted: 215 20% 93%;
+    --muted: 215 20% 90%;
     --muted-foreground: 215 16% 47%;
     --accent: 174 100% 26%;
     --accent-foreground: 0 0% 98%;
@@ -30,10 +30,12 @@
     --chart-4: 27 87% 67%;
     --chart-5: 0 72% 51%;
     --chart-6: 120 73% 40%;
+    --gradient-start: 350 95% 75%;
+    --gradient-end: 270 95% 75%;
   }
 
   .dark {
-    --background: 206 25% 95.3%;
+    --background: 216 94% 97%;
     --foreground: 215 28% 17%;
     --card: 0 0% 100%;
     --card-foreground: 215 28% 17%;
@@ -59,6 +61,8 @@
     --chart-4: 27 87% 67%;
     --chart-5: 0 72% 51%;
     --chart-6: 120 73% 40%;
+    --gradient-start: 350 95% 75%;
+    --gradient-end: 270 95% 75%;
   }
 }
 
