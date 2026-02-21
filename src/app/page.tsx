@@ -4,9 +4,8 @@ import { WealthScore } from '@/components/dashboard/wealth-score';
 import { FinancialIndependence } from '@/components/dashboard/financial-independence';
 import { ScoreBreakdown } from '@/components/dashboard/score-breakdown';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { CheckCircle2 } from 'lucide-react';
-import { Separator } from '@/components/ui/separator';
 import { PersonalizedRoadmap } from '@/components/dashboard/personalized-roadmap';
 
 export default function DashboardPage() {
@@ -29,17 +28,18 @@ export default function DashboardPage() {
           </Badge>
         </div>
 
-        <Card className="shadow-lg">
-            <div className="p-6">
-              <WealthScore />
-            </div>
-            <Separator />
-            <CardContent className="p-6">
-               <div className="grid md:grid-cols-2 gap-8">
-                  <FinancialIndependence />
-                  <ScoreBreakdown />
-               </div>
-            </CardContent>
+        <Card className="rounded-[20px] p-6 shadow-[0px_0px_15px_0px_rgba(74,144,226,0.5)]">
+           <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-center">
+              <div className="lg:col-span-1 flex justify-center">
+                <WealthScore />
+              </div>
+              <div className="lg:col-span-2">
+                 <div className="grid md:grid-cols-2 gap-8">
+                    <FinancialIndependence />
+                    <ScoreBreakdown />
+                 </div>
+              </div>
+           </div>
         </Card>
 
         <div className="mt-8">

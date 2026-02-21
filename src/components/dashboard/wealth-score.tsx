@@ -1,7 +1,6 @@
 'use client';
 
 import { ChartContainer } from "@/components/ui/chart";
-import { TrendingUp } from 'lucide-react';
 import { PolarAngleAxis, RadialBar, RadialBarChart } from "recharts";
 
 export function WealthScore() {
@@ -48,9 +47,10 @@ export function WealthScore() {
         <div className="flex flex-col gap-2 text-center sm:text-left">
             <h2 className="text-xl font-semibold text-foreground">Your Wealth Score is {score}</h2>
             <p className="text-muted-foreground">You need <span className="font-bold text-foreground">+27 points</span> to reach a good score.</p>
-            <div className="flex items-center justify-center sm:justify-start gap-2 text-sm text-green-600 font-semibold">
-                <TrendingUp className="h-4 w-4" />
-                <span>Better than 46% of peers</span>
+            <div className="flex items-center justify-center sm:justify-start gap-1 text-base text-green-600 italic">
+                <span>Better than</span>
+                <span className="font-bold">46%</span>
+                <span>of peers</span>
             </div>
         </div>
       </div>
