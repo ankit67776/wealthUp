@@ -1,40 +1,17 @@
-'use client';
-import { Card } from '@/components/ui/card';
-
-const SparkleIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        {...props}
-    >
-        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-        <path d="M22 2L20 7" />
-        <path d="M2 22L7 20" />
-    </svg>
-);
-
-export default function DashboardPage() {
+export default function Home() {
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4 sm:p-6 lg:p-8">
-      <Card className="rounded-lg p-12 shadow-sm w-full max-w-sm border-primary">
-         <div className="flex items-center justify-center">
-            <div className="relative">
-                <h1 className="text-5xl font-bold text-primary tracking-tight">
-                    wealthup
-                </h1>
-                <div className="absolute -top-4 -right-4 text-accent">
-                    <SparkleIcon className="w-8 h-8" />
-                </div>
-            </div>
-        </div>
-      </Card>
-    </div>
+    <main className="flex min-h-screen flex-col items-center justify-center p-24">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+          Next.js Project Foundation
+        </h1>
+        <p className="mt-6 text-lg leading-8 text-muted-foreground">
+          Your project is set up and ready to go. Start by editing{" "}
+          <code className="rounded-md bg-muted px-2 py-1 font-mono text-sm">
+            src/app/page.tsx
+          </code>
+        </p>
+      </div>
+    </main>
   );
 }
