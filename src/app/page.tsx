@@ -23,7 +23,7 @@ const SparkleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4 sm:p-6 lg:p-8">
-      <Card className="rounded-[20px] p-12 shadow-lg w-full max-w-sm">
+      <Card className="rounded-lg p-12 shadow-sm w-full max-w-sm border-primary">
          <div className="flex items-center justify-center">
             <div className="relative">
                 <h1 className="text-5xl font-bold text-primary tracking-tight">
